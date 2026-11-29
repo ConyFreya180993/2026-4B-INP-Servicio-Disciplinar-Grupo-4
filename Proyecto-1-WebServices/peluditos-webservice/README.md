@@ -1,337 +1,159 @@
-# Servicios Web REST – Peluditos Pet Chile
+Servicios Web REST – Peluditos Pet Chile
+Integración de Plataformas – Servicio Disciplinar – Grupo 4
+Entrega 4 – Examen final
+Responsable del componente: Camila Vega
+Fecha de pruebas locales: 29 de noviembre de 2026
+1. Descripción del componente
+El módulo de Servicios Web proporciona operaciones REST en Java para consultar información de clientes potenciales (leads) almacenada en MariaDB. Forma parte de la arquitectura de Peluditos Pet Chile, junto con Flowable OSS, el External Worker desarrollado en PHP y la aplicación web propia.
 
-**Integración de Plataformas – Servicio Disciplinar – Grupo 4**
+El servicio utiliza Jakarta REST (JAX-RS) mediante Jersey y Spring JDBC para recuperar datos de la tabla leads y entregar respuestas en formato JSON. También conserva un endpoint de consulta general desarrollado con Spring MVC.
 
-## 1. Descripción del componente
-
-El módulo de Servicios Web tiene como objetivo desarrollar y proporcionar servicios REST que permitan consultar información de clientes potenciales (leads) de Peluditos Pet Chile, apoyando la gestión comercial y el seguimiento de oportunidades de venta.
-
-Este proyecto corresponde al desarrollo de servicios web en Java, realizado como parte del Servicio Disciplinar del Grupo 4.
-
-El componente forma parte de una arquitectura orientada a procesos de negocio BPMN, cuya orquestación se contempla mediante Flowable OSS 7.2 y External Workers desarrollados por otros integrantes del equipo.
-
-Durante el desarrollo se implementó un servicio de prueba inicial y posteriormente un servicio de consulta de clientes conectado a una base de datos MariaDB.
-
-El servicio de consulta permite recuperar información almacenada en la base de datos y entregar los resultados en formato JSON.
-
-### Tecnologías utilizadas
-
+Estado: servicio de consulta implementado y probado localmente. La integración completa con el proceso BPMN definitivo requiere validación conjunta.
+2. Tecnologías
 - Java JDK 21.
 - Spring Boot 4.1.2.
-- Spring Web y Spring Web MVC.
-- Jakarta REST (JAX-RS).
-- Jersey.
+- Spring Web / Spring MVC.
+- Jakarta REST (JAX-RS) y Jersey.
 - Spring JDBC (JdbcTemplate).
 - MariaDB.
-- Apache Maven.
-- Visual Studio Code.
-- Git y GitHub.
+- Apache Maven (Maven Wrapper).
+- Visual Studio Code, Git y GitHub.
+3. Estructura del componente
+- src/main/java/com/example/peluditoswebservice/ClientesResource.java: recursos Jakarta REST de consulta de clientes.
+- src/main/java/com/example/peluditoswebservice/JerseyConfig.java: registro de ClientesResource.
+- src/main/java/com/example/peluditoswebservice/ClientesController.java: consulta mediante Spring MVC.
+- src/main/java/com/example/peluditoswebservice/PruebaController.java: servicio de prueba inicial.
+- src/main/resources/application.properties: configuración del servicio y conexión a la base de datos.
+- pom.xml: dependencias Maven.
+- Evidencia/: capturas de las pruebas realizadas.
+4. Operaciones REST
+Método	Endpoint	Entrada	Resultado	Estado
+GET	/jakarta/clientes	Sin parámetros	Listado de leads en JSON	Verificado localmente
+GET	/jakarta/clientes/{id_lead}	ID entero positivo	Cliente en JSON	Verificado localmente
+GET	/api/clientes	Sin parámetros	Listado de leads en JSON	Verificado localmente
+GET	/api/consultas/prueba	Sin parámetros	Estado y mensaje JSON	Documentado en etapas anteriores; no vuelto a probar en Entrega 4
 
-## 2. Estado de avance y pruebas
 
-**Estado actual del módulo: IMPLEMENTADO Y PROBADO LOCALMENTE.**
+La ruta base de Jersey es /jakarta por defecto y puede configurarse mediante PELUDITOS_JERSEY_PATH.
+4.1. Consulta general
+GET http://localhost:8081/jakarta/clientes
 
-Durante el desarrollo se realizaron las siguientes actividades:
-
-- Configuración del entorno de desarrollo Java.
-- Creación y configuración del proyecto Spring Boot.
-- Implementación de un servicio REST de prueba inicial.
-- Incorporación de Jakarta REST mediante Jersey.
-- Configuración de la conexión con MariaDB.
-- Implementación de un servicio REST para consultar clientes potenciales.
-- Ejecución de pruebas locales desde Google Chrome.
-- Verificación de respuestas en formato JSON.
-- Incorporación del código fuente y evidencias al repositorio GitHub.
-- Actualización de la documentación técnica del módulo.
-
-### 2.1. Servicio REST de prueba inicial
-
-**Nombre:** Servicio de prueba Peluditos Pet Chile.
-
-**Método HTTP:** GET.
-
-**Endpoint:** `/api/consultas/prueba`
-
-**Objetivo:** Comprobar el funcionamiento inicial del servicio web mediante una solicitud HTTP.
-
-**Datos de entrada:** No requiere parámetros.
-
-**Datos de salida:** Respuesta JSON con un estado y un mensaje.
-
-**Respuesta documentada inicialmente:**
-
-```json
-{
-  "estado": "OK",
-  "mensaje": "Web Service Peluditos funcionando"
-}
-```
-
-**Resultado registrado en la documentación original:**
-
-Se informó que la aplicación Spring Boot se ejecutó correctamente utilizando Java 21 y que el servidor Tomcat integrado inició en el puerto 8080.
-
-También se documentó que el servicio respondió a una solicitud realizada desde Google Chrome.
-
-**Relación con el proceso de negocio:** Permite verificar la conectividad del servicio antes de integrarlo con un External Worker de Flowable.
-
-**Observación:** Este servicio corresponde a la etapa inicial del proyecto. Su funcionamiento en la configuración actual debe verificarse nuevamente, debido a los cambios posteriores en las dependencias y rutas de la aplicación.
-
-### 2.2. Servicio Jakarta REST
-
-**Archivo:** `ClientesResource.java`
-
-**Método HTTP:** GET.
-
-**Endpoint de recurso:** `/clientes`
-
-**Objetivo:** Comprobar el funcionamiento de un servicio desarrollado utilizando Jakarta REST.
-
-**Datos de entrada:** No requiere parámetros.
-
-**Respuesta de prueba:**
-
-```json
-{
-  "estado": "OK",
-  "mensaje": "Servicio Jakarta REST Peluditos funcionando"
-}
-```
-
-Durante el desarrollo se obtuvo una respuesta satisfactoria del servicio Jakarta REST.
-
-Con la configuración:
-
-`spring.jersey.application-path=/jakarta`
-
-La ruta completa prevista es:
-
-`http://localhost:8080/jakarta/clientes`
-
-Esta dirección debe verificarse nuevamente con la configuración actual antes de declararla como prueba definitiva.
-
-### 2.3. Servicio REST de consulta de clientes
-
-**Archivo:** `ClientesController.java`
-
-**Método HTTP:** GET.
-
-**Endpoint:** `/api/clientes`
-
-**Objetivo:** Consultar los registros almacenados en la tabla `leads` de MariaDB.
-
-**Datos de entrada:** No requiere parámetros.
-
-**Datos de salida:** Listado de clientes potenciales en formato JSON.
-
-**Consulta SQL utilizada:**
-
-```sql
+Consulta SQL:
 SELECT * FROM leads;
-```
+Durante las pruebas del 29 de noviembre se recuperaron tres registros en formato JSON.
+4.2. Consulta individual
+GET http://localhost:8081/jakarta/clientes/1
 
-El servicio utiliza `JdbcTemplate` para recuperar la información almacenada en la base de datos.
+Consulta SQL parametrizada:
+SELECT * FROM leads WHERE id_lead = ?;
+Ejemplo ilustrativo de respuesta JSON (datos ficticios):
+{
+  "id_lead": 1,
+  "nombre_cliente": "Cliente de ejemplo",
+  "contacto_cliente": "900000000",
+  "canal_origen": "Instagram",
+  "fecha_registro": "2026-10-25T22:14:33.000+00:00"
+}
+La consulta devuelve un objeto JSON correspondiente al identificador solicitado.
+4.3. Validación y manejo de errores
+Código HTTP	Condición
+200	Consulta exitosa
+400	Identificador menor o igual a cero
+404	Identificador válido sin registro asociado
 
-Durante las pruebas locales se obtuvo una respuesta JSON con tres registros de clientes potenciales.
 
-Esta prueba permitió comprobar el funcionamiento de la consulta desde el servicio REST hacia MariaDB.
+El recurso utiliza WebApplicationException para indicar los errores 400 y 404. En las pruebas desde Chrome, Spring Boot presentó su página de error predeterminada con el código correspondiente. No se afirma que los errores devuelvan un cuerpo JSON personalizado.
+5. Configuración externa
+La conexión a MariaDB y los parámetros del servidor se definen en application.properties mediante variables de entorno.
+Variable	Propósito	Valor predeterminado
+PELUDITOS_DB_URL	URL JDBC de MariaDB	jdbc:mariadb://127.0.0.1:3306/peluditos_db
+PELUDITOS_DB_USER	Usuario de base de datos	peluditos_app
+PELUDITOS_DB_PASSWORD	Contraseña de base de datos	Sin valor predeterminado
+PELUDITOS_JERSEY_PATH	Ruta base de Jakarta REST	/jakarta
+PELUDITOS_SERVER_PORT	Puerto del servicio	8080
 
-**Resultado: IMPLEMENTADO Y PROBADO LOCALMENTE.**
 
-### 2.4. Configuración de base de datos
+Para la ejecución integrada se utiliza el puerto 8081, reservando el 8080 para Flowable según la configuración del equipo.
 
-Se configuró la conexión local mediante el archivo `application.properties`.
-
-**Datos de configuración:**
-
-- Motor de base de datos: MariaDB.
-- Base de datos: `peluditos_db`.
-- Servidor: `127.0.0.1`.
-- Puerto: `3306`.
-- Tabla consultada: `leads`.
-- Usuario de aplicación: `peluditos_app`.
-
-La contraseña de la base de datos se obtiene mediante la variable de entorno:
-
-`PELUDITOS_DB_PASSWORD`
-
-Esto permite evitar la publicación directa de la contraseña en el repositorio GitHub.
-
-### 2.5. Ejecución del proyecto
-
-Para ejecutar el servicio se requiere Java 21, MariaDB y la base de datos correspondiente.
-
-Desde la carpeta `peluditos-webservice`, abrir una terminal PowerShell y ejecutar:
-
-```powershell
+Los valores pueden cambiarse sin modificar el código fuente. No se deben publicar contraseñas reales, tokens ni archivos de configuración local que contengan secretos.
+6. Instalación y ejecución local
+6.1. Requisitos
+- Java JDK 21 disponible en la terminal.
+- MariaDB en ejecución.
+- Base de datos peluditos_db y tabla leads, preparadas según los scripts o instrucciones del equipo.
+- Usuario de aplicación autorizado para consultar la tabla.
+- Código fuente del repositorio y Maven Wrapper.
+6.2. Configurar el entorno
+Abrir PowerShell desde la raíz del repositorio:
+cd Proyecto-1-WebServices/peluditos-webservice
+$env:PELUDITOS_DB_URL = "jdbc:mariadb://127.0.0.1:3306/peluditos_db"
+$env:PELUDITOS_DB_USER = "peluditos_app"
+$env:PELUDITOS_DB_PASSWORD = "REEMPLAZAR_CON_CONTRASENA_LOCAL"
+$env:PELUDITOS_JERSEY_PATH = "/jakarta"
+$env:PELUDITOS_SERVER_PORT = "8081"
+Reemplazar el valor de ejemplo de la contraseña por la credencial local autorizada. No incluir la contraseña real en capturas, videos ni commits.
+6.3. Iniciar el servicio
 .\mvnw.cmd clean compile
 .\mvnw.cmd spring-boot:run
-```
-
-Una vez iniciado el servidor Tomcat en el puerto 8080, comprobar los servicios desde el navegador.
-
-**Servicio de consulta de clientes probado:**
-
-`http://localhost:8080/api/clientes`
-
-**Servicio de prueba inicial documentado:**
-
-`http://localhost:8080/api/consultas/prueba`
-
-**Servicio Jakarta REST con la configuración actual prevista:**
-
-`http://localhost:8080/jakarta/clientes`
-
-Las rutas correspondientes a los servicios de prueba deben verificarse nuevamente después de los cambios de configuración.
-
-## 3. Evidencias del desarrollo
-
-Las capturas de respaldo del módulo se encuentran en la carpeta:
-
-`./Evidencia`
-
-### Evidencias incorporadas
-
-**Prueba_Jakarta_REST.png**
-
-Captura que respalda la respuesta obtenida durante las pruebas del servicio Jakarta REST.
-
-**Prueba_API_REST_MariaDB.png**
-
-Captura que respalda la consulta de clientes potenciales almacenados en MariaDB mediante el endpoint `/api/clientes`.
-
-Las evidencias permiten demostrar el avance técnico y las pruebas locales realizadas durante el desarrollo.
-
-No se considera demostrada una integración completa con Flowable mientras no existan pruebas conjuntas que la respalden.
-
-## 4. Dificultades técnicas y observaciones
-
-Durante el desarrollo del módulo se presentaron dificultades relacionadas con la configuración de rutas, dependencias y ejecución de los servicios.
-
-Estas situaciones requirieron revisar y ajustar la configuración del proyecto para lograr su funcionamiento local.
-
-### 4.1. Error HTTP 404 en los servicios REST
-
-Durante las primeras pruebas se presentaron errores HTTP 404 al intentar acceder a determinadas rutas del servicio.
-
-Se revisaron los controladores y la configuración de Jersey y Spring MVC.
-
-**Solución aplicada:**
-
-Se realizaron ajustes en `application.properties`, configurando Jersey como filtro y estableciendo una ruta independiente para sus recursos.
-
-Posteriormente, se reinició la aplicación y se comprobó que el endpoint `/api/clientes` respondía correctamente con información almacenada en MariaDB.
-
-**Resultado:** Servicio de consulta de clientes funcionando correctamente.
-
-**Observación:** El servicio inicial `/api/consultas/prueba` requiere una nueva verificación con la configuración actual.
-
-### 4.2. Configuración de dependencias Java
-
-Durante el desarrollo fue necesario revisar las dependencias del proyecto para permitir el funcionamiento de Jakarta REST, Jersey, Spring JDBC y MariaDB.
-
-Se realizaron ajustes en el archivo `pom.xml` y se verificó la ejecución de la aplicación mediante Maven.
-
-**Resultado:** Aplicación ejecutada correctamente durante las pruebas locales.
-
-### 4.3. Ejecución desde Visual Studio Code
-
-Se presentaron dificultades relacionadas con la ejecución de comandos Maven desde una ubicación distinta a la carpeta del proyecto.
-
-Se revisó la ruta de trabajo de la terminal y posteriormente se logró ejecutar la aplicación Spring Boot.
-
-**Resultado:** Servidor iniciado en el puerto 8080.
-
-### 4.4. Integración con Flowable y External Workers
-
-El módulo de Servicios Web forma parte de una arquitectura que contempla su comunicación con Flowable OSS 7.2 y External Workers.
-
-Estos componentes corresponden a otros módulos desarrollados por integrantes del Grupo 4.
-
-El servicio REST de consulta de clientes se encuentra implementado y probado de manera local.
-
-**Estado:** Integración entre módulos pendiente de validación conjunta.
-
-No se declara una integración completa mientras no existan pruebas y evidencias que permitan comprobar la comunicación entre los componentes.
-
-### 4.5. Observaciones generales
-
-El módulo cuenta con avances funcionales que pueden ser utilizados como base para las siguientes etapas.
-
-Las dificultades encontradas permitieron realizar ajustes técnicos y mejorar la configuración de los servicios.
-
-Los problemas resueltos y los avances comprobados se documentan para facilitar la continuidad del desarrollo por parte del equipo.
-
-## 5. Servicios web implementados y propuestos
-
-Se consideran los siguientes servicios para apoyar la gestión de consultas y clientes potenciales de Peluditos Pet Chile.
-
-| Servicio | Método y endpoint | Entrada | Salida | Estado |
-|---|---|---|---|---|
-| Servicio de prueba inicial | GET `/api/consultas/prueba` | Sin parámetros | Estado y mensaje JSON | Documentado inicialmente; requiere nueva verificación |
-| Consultar clientes | GET `/api/clientes` | Sin parámetros | Listado de leads JSON | Probado localmente |
-| Registrar consulta | POST `/api/consultas` | Datos del cliente y consulta | Identificador y estado | Propuesto |
-| Consultar solicitud | GET `/api/consultas/{id}` | Identificador | Datos y estado | Propuesto |
-| Registrar resultado | PATCH `/api/consultas/{id}/resultado` | Identificador y resultado | Estado actualizado | Propuesto |
-
-Los servicios propuestos deberán validarse con el equipo y podrán modificarse de acuerdo con las necesidades del proceso BPMN.
-
-## 6. Relación con la arquitectura del proyecto
-
-El módulo de Servicios Web permite consultar información de clientes potenciales almacenada en MariaDB.
-
-La arquitectura contempla que los procesos BPMN ejecutados mediante Flowable OSS 7.2 puedan interactuar con estos servicios a través de External Workers.
-
-**Componentes considerados:**
-
-- **Flowable OSS 7.2:** Motor de ejecución de procesos BPMN.
-- **External Workers:** Componentes encargados de ejecutar tareas automáticas y realizar integraciones.
-- **Servicios Web REST:** Exposición de operaciones para consultar y gestionar información.
-- **MariaDB:** Almacenamiento de datos del proyecto.
-- **Aplicación web:** Interfaz prevista para la interacción con los usuarios.
-
-La comunicación completa entre estos componentes deberá comprobarse mediante pruebas de integración.
-
-## 7. Estado general del desarrollo
-
-| Actividad | Estado |
-|---|---|
-| Configuración del entorno Java | Completado |
-| Creación del proyecto Spring Boot | Completado |
-| Servicio REST de prueba inicial | Documentado inicialmente |
-| Incorporación de Jakarta REST | Implementado |
-| Configuración de MariaDB | Completado |
-| Consulta de clientes desde MariaDB | Probado localmente |
-| Evidencias del servicio REST | Incorporadas |
-| Documentación técnica del módulo | Actualizada |
-| Integración con External Workers | Pendiente de validación conjunta |
-| Integración con Flowable | Pendiente de validación conjunta |
-| Servicios REST adicionales | Propuestos |
-
-## 8. Pendientes para la siguiente etapa
-
-- Coordinar las pruebas de integración con el módulo External Worker.
-- Validar la comunicación con Flowable OSS 7.2.
-- Verificar nuevamente los endpoints de prueba después de los cambios de configuración.
-- Implementar los servicios REST adicionales requeridos por el proceso.
-- Realizar pruebas integrales del flujo BPMN.
-- Incorporar nuevas evidencias de funcionamiento.
-- Completar la documentación técnica de integración.
-
-Estas actividades deberán coordinarse con los integrantes responsables de cada componente.
-
-## 9. Conclusión
-
-Durante el desarrollo del proyecto Peluditos Pet Chile se logró avanzar en la implementación de un módulo de Servicios Web REST utilizando Java y Spring Boot.
-
-Inicialmente se documentó un servicio de prueba destinado a comprobar la conectividad de la aplicación.
-
-Posteriormente, se incorporó Jakarta REST mediante Jersey y se implementó un servicio de consulta de clientes potenciales conectado a MariaDB.
-
-Las pruebas locales permitieron comprobar la recuperación de registros desde la base de datos y su entrega en formato JSON.
-
-Las dificultades relacionadas con las rutas y configuraciones fueron abordadas mediante ajustes técnicos que permitieron obtener un servicio funcional.
-
-El módulo constituye un avance para la integración posterior con Flowable OSS 7.2 y los External Workers, cuya validación se realizará en coordinación con los demás integrantes del Grupo 4.
-
-**Estado final del módulo de Servicios Web: IMPLEMENTADO Y PROBADO LOCALMENTE.**
+Comprobar que la terminal indique el inicio de Tomcat en el puerto 8081. Mantener esta terminal abierta durante las pruebas.
+6.4. Verificar el funcionamiento
+Desde el navegador:
+- http://localhost:8081/jakarta/clientes
+- http://localhost:8081/jakarta/clientes/1
+- http://localhost:8081/jakarta/clientes/99999
+- http://localhost:8081/jakarta/clientes/0
+El ID 1 debe existir en los datos de prueba y el ID 99999 debe estar ausente para reproducir estos resultados. En otro entorno, utilizar identificadores equivalentes.
+7. Pruebas de la Entrega 4
+Pruebas locales realizadas el 29 de noviembre de 2026:
+Prueba	Resultado observado	Estado
+Inicio de Spring Boot	Tomcat iniciado en puerto 8081	Correcto
+GET /api/clientes	Tres registros JSON	Correcto
+GET /jakarta/clientes	Tres registros JSON	Correcto
+GET /jakarta/clientes/1	Registro individual en JSON	Correcto
+GET /jakarta/clientes/99999	HTTP 404 – Not Found	Correcto
+GET /jakarta/clientes/0	HTTP 400 – Bad Request	Correcto
+Comunicación real con Worker y Flowable	No ejecutada durante estas pruebas	Pendiente de validación conjunta
+Servicio caído y reintentos del Worker	No ejecutada durante estas pruebas	Pendiente de validación conjunta
+
+
+8. Evidencias
+Las capturas se guardan en la carpeta Evidencia/. Nombres previstos para las nuevas evidencias de la Entrega 4:
+Archivo	Descripción
+Entrega4_Servicio_Java_8081.png	Inicio del servicio Java en puerto 8081
+Entrega4_Consulta_REST_Clientes.png	Consulta general mediante Spring MVC
+Entrega4_Jakarta_REST_MariaDB.png	Consulta general mediante Jakarta REST
+Entrega4_Consulta_Cliente_ID.png	Consulta individual mediante Jakarta REST
+Entrega4_Cliente_No_Encontrado_404.png	Prueba con cliente inexistente
+Entrega4_ID_Invalido_400.png	Prueba con identificador inválido
+
+
+Verificar que los nombres coincidan con los archivos efectivamente incorporados al repositorio. Utilizar únicamente datos de prueba o anonimizar información personal antes de publicar las evidencias.
+
+Se conservan las evidencias históricas de las entregas anteriores en la misma carpeta.
+9. Relación con el External Worker y Flowable
+El Worker PHP tiene configurada como URL base del servicio:
+http://127.0.0.1:8081/jakarta
+Su configuración permite reemplazar esa dirección mediante PELUDITOS_WS_URL o config.local.php.
+
+En el código del Worker revisado, la función buscarCliente() consulta /clientes y busca el identificador dentro del listado. El endpoint individual /clientes/{id_lead} ya se encuentra disponible y ha sido validado localmente, por lo que el responsable del Worker puede utilizarlo directamente.
+
+La compatibilidad de las rutas fue revisada mediante inspección de código y configuración. Esto no sustituye una prueba de ejecución integrada.
+
+El tópico atendido por el Worker revisado es registrar-resultado-lead. Según su documentación, quedan pendientes el registro del resultado de la venta mediante una operación de escritura y los tópicos procesar-fidelizacion y registrar-resultado-oferta. La implementación de operaciones adicionales debe acordarse según el alcance BPMN definitivo y el esquema de base de datos.
+
+La versión definitiva de Flowable OSS debe confirmarse con el equipo, dado que la documentación de los componentes registra versiones diferentes.
+10. Dificultades técnicas y soluciones
+10.1. Rutas HTTP
+Durante las pruebas, /clientes y /api/clientes/1 devolvieron HTTP 404. Al revisar ClientesResource.java, JerseyConfig.java y application.properties, se identificó que la ruta de Jakarta REST utiliza el prefijo /jakarta.
+
+Se verificaron exitosamente /jakarta/clientes y /jakarta/clientes/1, sin necesidad de modificar el código.
+10.2. Puerto del servidor
+La aplicación inició inicialmente en el puerto predeterminado 8080. Se configuró PELUDITOS_SERVER_PORT=8081 antes de reiniciar el servicio, verificando que Tomcat iniciara en el nuevo puerto.
+10.3. Avances anteriores
+En las etapas previas se desarrolló el servicio inicial de prueba, se incorporó Jersey, se configuraron las dependencias Maven y se estableció la conexión con MariaDB mediante Spring JDBC. También se implementó el endpoint de consulta general con Spring MVC.
+11. Estado final y limitaciones
+El módulo de consulta REST se encuentra implementado y probado localmente. Se verificaron la consulta general, la búsqueda por ID, la conexión a MariaDB, el puerto configurable y los códigos de error 400 y 404.
+
+Queda pendiente coordinar la ejecución conjunta con Flowable y el External Worker, verificar el comportamiento ante la caída del servicio y confirmar las operaciones adicionales necesarias para el alcance final. Las operaciones de escritura y fidelización no se declaran implementadas en este módulo.
+
+Las evidencias y la documentación permiten reproducir las pruebas locales y facilitan la integración con los demás componentes del proyecto.
