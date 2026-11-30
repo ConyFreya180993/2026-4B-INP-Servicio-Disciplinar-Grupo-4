@@ -14,7 +14,7 @@
 ## 2. Video Técnico para el Docente (10 pts)
 > **Reglas de rúbrica:** Participación oral obligatoria de los 4 integrantes (máximo **5 minutos** por persona / **20 minutos** en total). El recorrido comienza con el **diagrama de arquitectura actualizado**.
 
-- **Bloque 1 — Arquitectura, Despliegue, Documentación y Consolidación (Constanza Núñez):** `[Pendiente enlace Entrega 4]`
+- **Bloque 1 — Arquitectura, Despliegue, Documentación y Consolidación (Constanza Núñez):** https://drive.google.com/file/d/11BbVbZwxWqYnpvpJV-iOv_MzwZQuS9ig/view?usp=sharing
   - *Contenido:* Diagrama de arquitectura final como punto de partida, organización del monorepo, configuración externa, guía de uso, actas, trazabilidad y limitaciones conocidas.
 - **Bloque 2 — Modelos BPMN y Orquestación en Flowable OSS (José Loyola):** https://drive.google.com/file/d/1jorIVdujCiNOcxPsV37d5scK6Je8LcSM/view?usp=sharing
   - *Contenido:* Modelos BPMN definitivos (editables e imagen), variables, tópicos alineados con el Worker y demostración del proceso desplegado en Flowable OSS.
