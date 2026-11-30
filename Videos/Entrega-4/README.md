@@ -1,13 +1,12 @@
 # Videos Obligatorios — Entrega 4 / Examen Final (Grupo 4)
 
-> **Estado:** Estructura propuesta de enlaces para la Entrega 4 (30/11/2026). Todos los enlaces de Google Drive deben configurarse con permiso **"Cualquier persona con el enlace (Lector)"** y sin exponer contraseñas, tokens ni credenciales reales.
 
 ---
 
 ## 1. Videotutorial de Uso para la Emprendedora (5 pts)
 - **Responsable:** *[Por confirmar]*
 - **Enlace:** `[Pendiente enlace Entrega 4]`
-- **Contenido:** Demostración práctica paso a paso en lenguaje comprensible para la emprendedora: finalidad de la aplicación, acceso, registro de consultas/leads, seguimiento comercial, consulta de estados y errores habituales de uso (coherente con `Guia-de-Uso-Emprendedora.md`).
+- **Contenido:** Demostración práctica paso a paso en lenguaje comprensible para la emprendedora: finalidad de la aplicación, acceso, registro de consultas/leads, seguimiento comercial, consulta de estados y errores habituales de uso (coherente con `GUIA_DE_USUARIO.md`).
 
 ---
 
