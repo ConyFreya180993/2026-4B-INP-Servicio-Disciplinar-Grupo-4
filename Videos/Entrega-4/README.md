@@ -16,7 +16,7 @@
 
 - **Bloque 1 — Arquitectura, Despliegue, Documentación y Consolidación (Constanza Núñez):** `[Pendiente enlace Entrega 4]`
   - *Contenido:* Diagrama de arquitectura final como punto de partida, organización del monorepo, configuración externa, guía de uso, actas, trazabilidad y limitaciones conocidas.
-- **Bloque 2 — Modelos BPMN y Orquestación en Flowable OSS (José Loyola):** `[Pendiente enlace Entrega 4]`
+- **Bloque 2 — Modelos BPMN y Orquestación en Flowable OSS (José Loyola):** https://drive.google.com/file/d/1jorIVdujCiNOcxPsV37d5scK6Je8LcSM/view?usp=sharing
   - *Contenido:* Modelos BPMN definitivos (editables e imagen), variables, tópicos alineados con el Worker y demostración del proceso desplegado en Flowable OSS.
 - **Bloque 3 — Servicios Web Jakarta REST y Pruebas (Camila Vega):** https://drive.google.com/file/d/1vcsGaceXn3rv6nWZx306ijIc6CVGijd9/view?usp=sharing 
   - *Contenido:* Endpoints JAX-RS implementados, configuración externa sin secretos reales, integración con el Worker y pruebas funcionales/manejo de errores (`400`/`404`).
