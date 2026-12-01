@@ -27,6 +27,6 @@ https://drive.google.com/file/d/1XHr3GfnTGuvcMGOKgaiVwoVR9Bv4dQFv/view?usp=shari
 ---
 
 ## 3. Videotutorial Técnico: Instalación y Puesta en Marcha 
-- **Responsable:** *[]*
-- **Enlace:** `[Pendiente enlace Entrega 4]`
+- **Responsable:** *[__________]*
+- **Enlace:** `[_____________]`
 - **Contenido:** Procedimiento reproducible y coherente con el `README.md` principal: requisitos de software y versiones, obtención del código, preparación de bases de datos (`peluditos_db` y `flowable_db`), configuración de variables de entorno con valores de ejemplo (sin secretos reales), orden de arranque de componentes, verificación del estado y prueba funcional final.
