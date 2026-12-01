@@ -3,10 +3,12 @@
 
 ---
 
-## 1. Videotutorial de Uso para la Emprendedora (5 pts)
-- **Responsable:** *[Por confirmar]*
-- **Enlace:** `[Pendiente enlace Entrega 4]`
-- **Contenido:** Demostración práctica paso a paso en lenguaje comprensible para la emprendedora: finalidad de la aplicación, acceso, registro de consultas/leads, seguimiento comercial, consulta de estados y errores habituales de uso (coherente con `GUIA_DE_USUARIO.md`).
+## 1. Videotutorial de Uso para la Emprendedora
+
+https://drive.google.com/file/d/1XHr3GfnTGuvcMGOKgaiVwoVR9Bv4dQFv/view?usp=sharing
+
+**Contenido:** Recorrido guiado por la interfaz web de Peluditos Pet Chile (`Proyecto-3-WebApp/index.html`) —registro de clientes potenciales y mascota, seguimientos comerciales y campañas de fidelización—, respaldado por el procedimiento paso a paso y tabla de errores habituales documentados en [`GUIA_DE_USUARIO.md`](../../GUIA_DE_USUARIO.md).
+- **Nota de alcance:** La grabación muestra el recorrido de la interfaz; la ejecución de procesos automatizados y la persistencia dependen de los servicios de backend configurados según el entorno de instalación.
 
 ---
 
@@ -24,7 +26,7 @@
 
 ---
 
-## 3. Videotutorial Técnico: Instalación y Puesta en Marcha (10 pts)
-- **Responsable:** *[Por confirmar]*
+## 3. Videotutorial Técnico: Instalación y Puesta en Marcha 
+- **Responsable:** *[]*
 - **Enlace:** `[Pendiente enlace Entrega 4]`
 - **Contenido:** Procedimiento reproducible y coherente con el `README.md` principal: requisitos de software y versiones, obtención del código, preparación de bases de datos (`peluditos_db` y `flowable_db`), configuración de variables de entorno con valores de ejemplo (sin secretos reales), orden de arranque de componentes, verificación del estado y prueba funcional final.
